@@ -150,8 +150,8 @@
             @foreach ($latestNews as $index => $item)
                 <article class="h-full bg-surface border border-outline rounded-xl overflow-hidden shadow-sm hover:border-outline-strong transition-colors duration-150 flex flex-col">
                     <a href="{{ route('news.show', $item['slug']) }}" class="block overflow-hidden">
-                        @if (! empty($item['image']))
-                            <img src="{{ asset($item['image']) }}"
+                        @if (! empty($item['image_url']))
+                            <img src="{{ $item['image_url'] }}"
                                  alt="{{ $item['title'] }}"
                                  loading="lazy"
                                  class="w-full aspect-video object-cover">
@@ -305,8 +305,8 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 items-stretch">
             @foreach ($facilities as $facility)
                 <article class="h-full bg-surface border border-outline rounded-xl overflow-hidden shadow-sm flex flex-col">
-                    @if (! empty($facility['image']))
-                        <img src="{{ asset($facility['image']) }}"
+                    @if (! empty($facility['image_url']))
+                        <img src="{{ $facility['image_url'] }}"
                              alt="{{ $facility['name'] }}"
                              loading="lazy"
                              class="w-full aspect-video object-cover">

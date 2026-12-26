@@ -2,10 +2,20 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class HomePageTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(DatabaseSeeder::class);
+    }
+
     public function test_home_page_renders_all_required_sections_and_layout(): void
     {
         $response = $this->get(route('home'));
@@ -16,6 +26,7 @@ class HomePageTest extends TestCase
         $response->assertSee('x-data="{ open: false }"', false);
         $response->assertSee('aria-controls="mobile-nav-drawer"', false);
         $response->assertSee('Masuk Admin');
+        $response->assertSee(route('login'), false);
 
         // Section wajib beranda sesuai PRD
         $response->assertSee('Mendorong Riset Unggulan');

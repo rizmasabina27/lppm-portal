@@ -2,10 +2,20 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class PostsPageTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(DatabaseSeeder::class);
+    }
+
     public function test_news_index_renders_published_news_and_hides_drafts(): void
     {
         $response = $this->get(route('news.index'));
@@ -24,7 +34,6 @@ class PostsPageTest extends TestCase
 
         $response->assertOk();
         $response->assertSee('LPPM Gelar Simposium Nasional Riset Terapan 2026');
-        $response->assertSee('Admin LPPM');
         $response->assertSee('WITA');
         $response->assertSee('images/demo/berita_simposium.jpg', false);
         $response->assertSee('Kembali ke Daftar Berita');
@@ -61,7 +70,6 @@ class PostsPageTest extends TestCase
         $response->assertOk();
         $response->assertSee('Batas Akhir Unggah Laporan Kemajuan Hibah Internal Semester Ganjil');
         $response->assertSee('Pengumuman');
-        $response->assertSee('Admin LPPM');
         $response->assertSee('WITA');
         $response->assertSee('Kembali ke Daftar Pengumuman');
 

@@ -30,8 +30,8 @@
                     @foreach ($posts as $index => $item)
                         <article class="h-full bg-surface border border-outline rounded-xl overflow-hidden shadow-sm hover:border-outline-strong transition-colors duration-150 flex flex-col">
                             <a href="{{ route('news.show', $item['slug']) }}" class="block overflow-hidden">
-                                @if (! empty($item['image']))
-                                    <img src="{{ asset($item['image']) }}"
+                                @if (! empty($item['image_url']))
+                                    <img src="{{ $item['image_url'] }}"
                                          alt="{{ $item['title'] }}"
                                          loading="lazy"
                                          class="w-full aspect-video object-cover">

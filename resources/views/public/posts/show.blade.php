@@ -44,9 +44,9 @@
                 </div>
             </header>
 
-            @if (! empty($post['image']))
+            @if (! empty($post['image_url']))
                 <figure class="w-full overflow-hidden rounded-xl border border-outline bg-surface shadow-sm">
-                    <img src="{{ asset($post['image']) }}"
+                    <img src="{{ $post['image_url'] }}"
                          alt="{{ $post['title'] }}"
                          class="w-full aspect-video object-cover">
                 </figure>

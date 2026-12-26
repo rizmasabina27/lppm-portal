@@ -2,10 +2,20 @@
 
 namespace Tests\Feature;
 
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class GrantsPageTest extends TestCase
 {
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(DatabaseSeeder::class);
+    }
+
     public function test_grants_index_renders_paginated_list_and_filters(): void
     {
         $response = $this->get(route('grants.index'));
@@ -54,7 +64,7 @@ class GrantsPageTest extends TestCase
         $byClosed->assertSee('Hibah Kolaborasi Riset Internasional Nusantara');
         $byClosed->assertDontSee('Hibah Penelitian Terapan Unggulan Perguruan Tinggi');
 
-        // Kombinasi filter + query string terbawa
+        // Kombinasi filter
         $combined = $this->get(route('grants.index', [
             'q' => 'Hibah',
             'category' => 'penelitian',
