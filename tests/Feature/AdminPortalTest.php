@@ -13,6 +13,7 @@ use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -99,6 +100,82 @@ class AdminPortalTest extends TestCase
         $this->actingAs($invalidUser)
             ->get(route('admin.dashboard'))
             ->assertForbidden();
+    }
+
+    public function test_login_throttle_blocks_after_five_failed_attempts_and_recovers_after_a_minute(): void
+    {
+        RateLimiter::clear('login:'.mb_strtolower($this->admin->email).'|127.0.0.1');
+
+        // 5 percobaan gagal masih diproses sebagai kegagalan login biasa
+        for ($attempt = 1; $attempt <= 5; $attempt++) {
+            $this->post(route('login.attempt'), [
+                'email' => $this->admin->email,
+                'password' => 'salah',
+            ])->assertSessionHasErrors('email');
+            $this->assertGuest();
+        }
+
+        // Percobaan ke-6 ditolak throttle, sekalipun password benar
+        $blocked = $this->post(route('login.attempt'), [
+            'email' => $this->admin->email,
+            'password' => env('LPPM_ADMIN_PASSWORD', 'password'),
+        ]);
+        $blocked->assertSessionHasErrors('email');
+        $this->assertStringContainsString(
+            'Terlalu banyak percobaan masuk',
+            session('errors')->first('email')
+        );
+        $this->assertGuest();
+
+        // Setelah 60 detik, login kembali dapat dilakukan
+        $this->travel(61)->seconds();
+        $this->post(route('login.attempt'), [
+            'email' => $this->admin->email,
+            'password' => env('LPPM_ADMIN_PASSWORD', 'password'),
+        ])->assertRedirect(route('admin.dashboard'));
+        $this->assertAuthenticatedAs($this->admin);
+    }
+
+    public function test_successful_login_clears_login_throttle_counter(): void
+    {
+        RateLimiter::clear('login:'.mb_strtolower($this->admin->email).'|127.0.0.1');
+
+        for ($attempt = 1; $attempt <= 4; $attempt++) {
+            $this->post(route('login.attempt'), [
+                'email' => $this->admin->email,
+                'password' => 'salah',
+            ])->assertSessionHasErrors('email');
+        }
+
+        $this->post(route('login.attempt'), [
+            'email' => $this->admin->email,
+            'password' => env('LPPM_ADMIN_PASSWORD', 'password'),
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->post(route('logout'))->assertRedirect(route('home'));
+
+        // Counter ter-reset: 5 kegagalan baru tetap berupa pesan login biasa, bukan throttle
+        for ($attempt = 1; $attempt <= 5; $attempt++) {
+            $this->post(route('login.attempt'), [
+                'email' => $this->admin->email,
+                'password' => 'salah',
+            ])->assertSessionHasErrors('email');
+            $this->assertSame(
+                'Email atau password tidak sesuai.',
+                session('errors')->first('email')
+            );
+        }
+    }
+
+    public function test_editor_login_redirects_to_admin_dashboard(): void
+    {
+        $this->post(route('login.attempt'), [
+            'email' => $this->editor->email,
+            'password' => env('LPPM_EDITOR_PASSWORD', 'password'),
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($this->editor);
+        $this->get(route('admin.dashboard'))->assertOk();
     }
 
     public function test_editor_is_forbidden_on_admin_only_modules(): void

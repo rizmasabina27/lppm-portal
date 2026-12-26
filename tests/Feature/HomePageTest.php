@@ -48,6 +48,13 @@ class HomePageTest extends TestCase
 
         // Konten draf tidak tampil di publik
         $response->assertDontSee('Draf Rilis Laporan Tahunan LPPM');
+
+        // Footer: tautan eksternal resmi SINTA & BIMA (Kemdiktisaintek)
+        $response->assertSee('Sistem Informasi');
+        $response->assertSee('https://sinta.kemdiktisaintek.go.id/', false);
+        $response->assertSee('https://bima.kemdiktisaintek.go.id/', false);
+        $response->assertSee('target="_blank"', false);
+        $response->assertSee('rel="noopener noreferrer"', false);
     }
 
     public function test_study_programs_and_facilities_have_no_detail_links(): void

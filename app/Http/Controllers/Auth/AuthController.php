@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class AuthController extends Controller
@@ -28,11 +30,27 @@ class AuthController extends Controller
 
         $remember = $request->boolean('remember');
 
+        // Rate limiter memakai cache store default (database di lokal & Vercel,
+        // lihat CACHE_STORE) sehingga tetap bekerja pada lingkungan serverless.
+        $rateLimitKey = 'login:'.Str::lower($credentials['email']).'|'.$request->ip();
+
+        if (RateLimiter::tooManyAttempts($rateLimitKey, 5)) {
+            $seconds = RateLimiter::availableIn($rateLimitKey);
+
+            return back()
+                ->withErrors(['email' => "Terlalu banyak percobaan masuk. Coba lagi dalam {$seconds} detik."])
+                ->onlyInput('email');
+        }
+
         if (! Auth::attempt($credentials, $remember)) {
+            RateLimiter::hit($rateLimitKey, 60);
+
             return back()
                 ->withErrors(['email' => 'Email atau password tidak sesuai.'])
                 ->onlyInput('email');
         }
+
+        RateLimiter::clear($rateLimitKey);
 
         $request->session()->regenerate();
 

@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Post;
+use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -44,6 +46,57 @@ class PostsPageTest extends TestCase
         $this->get(route('news.show', 'batas-akhir-unggah-laporan-kemajuan-hibah-internal-semester-ganjil'))->assertNotFound();
         // Slug tidak ada
         $this->get(route('news.show', 'berita-tidak-ada'))->assertNotFound();
+    }
+
+    public function test_news_index_supports_search_by_title_and_content(): void
+    {
+        $response = $this->get(route('news.index'));
+        $response->assertOk();
+        $response->assertSee('name="q"', false);
+
+        // Pencarian judul
+        $byTitle = $this->get(route('news.index', ['q' => 'Simposium']));
+        $byTitle->assertOk();
+        $byTitle->assertSee('Menampilkan 1 berita terbit');
+        $byTitle->assertSee('LPPM Gelar Simposium Nasional Riset Terapan 2026');
+        $byTitle->assertDontSee('Penerapan Irigasi Cerdas di Tiga Desa Mitra Pesisir');
+
+        // Pencarian isi konten ("hortikultura" hanya ada di konten, bukan judul)
+        $byContent = $this->get(route('news.index', ['q' => 'hortikultura']));
+        $byContent->assertOk();
+        $byContent->assertSee('Penerapan Irigasi Cerdas di Tiga Desa Mitra Pesisir');
+        $byContent->assertDontSee('LPPM Gelar Simposium Nasional Riset Terapan 2026');
+
+        // Case-insensitive
+        $byLowercase = $this->get(route('news.index', ['q' => 'simposium']));
+        $byLowercase->assertSee('LPPM Gelar Simposium Nasional Riset Terapan 2026');
+
+        // Draf tidak ikut hasil pencarian
+        $draftSearch = $this->get(route('news.index', ['q' => 'Laporan Tahunan']));
+        $draftSearch->assertOk();
+        $draftSearch->assertDontSee('Draf Rilis Laporan Tahunan LPPM');
+    }
+
+    public function test_news_index_search_shows_empty_state_and_preserves_query_on_pagination(): void
+    {
+        $empty = $this->get(route('news.index', ['q' => 'tidak-ada-kata-kunci-ini']));
+        $empty->assertOk();
+        $empty->assertSee('Tidak ada berita yang sesuai dengan pencarian');
+        $empty->assertSee('Tampilkan Semua Berita');
+
+        // Tambah 1 berita terbit agar pencarian "a" menghasilkan >6 item (2 halaman)
+        Post::query()->create([
+            'user_id' => User::query()->firstOrFail()->id,
+            'type' => Post::TYPE_NEWS,
+            'title' => 'Berita Tambahan Uji Pencarian',
+            'slug' => 'berita-tambahan-uji-pencarian',
+            'content' => 'Konten tambahan untuk pengujian pencarian berita publik.',
+            'published_at' => '2026-12-01 09:00:00',
+        ]);
+
+        $filtered = $this->get(route('news.index', ['q' => 'a']));
+        $filtered->assertOk();
+        $filtered->assertSee('q=a&amp;page=2', false);
     }
 
     public function test_announcements_index_renders_paginated_list(): void

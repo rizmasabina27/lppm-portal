@@ -58,6 +58,16 @@ class Post extends Model
         return $query->where('type', $type);
     }
 
+    public function scopeSearch(Builder $query, string $term): Builder
+    {
+        $needle = '%'.mb_strtolower(trim($term)).'%';
+
+        return $query->where(function (Builder $query) use ($needle) {
+            $query->whereRaw('LOWER(title) LIKE ?', [$needle])
+                ->orWhereRaw('LOWER(content) LIKE ?', [$needle]);
+        });
+    }
+
     public function excerpt(int $limit = 160): string
     {
         $normalized = preg_replace('/\s+/', ' ', trim((string) $this->content)) ?? '';

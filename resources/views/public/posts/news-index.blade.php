@@ -23,6 +23,38 @@
             </div>
         </div>
 
+        {{-- Bar Pencarian Berita (server-side, query dipertahankan saat pagination) --}}
+        <section aria-label="Pencarian berita" class="bg-surface border border-outline rounded-xl p-4 sm:p-6 shadow-sm">
+            <form method="GET" action="{{ route('news.index') }}" class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
+                <div class="sm:col-span-12 lg:col-span-8">
+                    <label for="news-search" class="flex flex-col gap-1.5 w-full">
+                        <span class="text-xs sm:text-sm font-semibold text-on-surface">Cari Berita</span>
+                        <div class="relative flex items-center">
+                            <span aria-hidden="true" class="absolute left-3 text-on-surface-variant pointer-events-none">
+                                <x-icon name="search" class="w-4 h-4" />
+                            </span>
+                            <input id="news-search"
+                                   type="search"
+                                   name="q"
+                                   value="{{ $search }}"
+                                   placeholder="Ketik kata kunci judul atau isi berita..."
+                                   class="w-full min-h-[44px] pl-10 pr-3 py-2 rounded-lg bg-surface border border-outline-strong text-sm text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none transition-colors duration-150">
+                        </div>
+                    </label>
+                </div>
+                <div class="sm:col-span-12 lg:col-span-4 flex items-center gap-2 justify-end">
+                    <button type="submit"
+                            class="flex-1 inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-lg bg-primary text-on-primary text-sm font-semibold hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-150">
+                        <span>Cari</span>
+                    </button>
+                    <a href="{{ route('news.index') }}"
+                       class="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-lg text-secondary text-sm font-semibold hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-150">
+                        <span>Reset</span>
+                    </a>
+                </div>
+            </form>
+        </section>
+
         {{-- Daftar Kartu Berita --}}
         <section aria-label="Daftar berita">
             @if ($posts->count() > 0)
@@ -76,15 +108,31 @@
                     <x-pagination :paginator="$posts" />
                 </div>
             @else
-                <div class="bg-surface border border-outline rounded-xl p-8 sm:p-12 text-center flex flex-col items-center gap-3">
-                    <div class="w-12 h-12 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
-                        <x-icon name="newspaper" class="w-6 h-6" />
+                @if ($search !== '')
+                    <div class="bg-surface border border-outline rounded-xl p-8 sm:p-12 text-center flex flex-col items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
+                            <x-icon name="search-x" class="w-6 h-6" />
+                        </div>
+                        <div class="flex flex-col gap-1 max-w-md">
+                            <h2 class="text-lg font-semibold text-on-surface">Tidak ada berita yang sesuai dengan pencarian</h2>
+                            <p class="text-sm text-on-surface-variant">Coba ubah kata kunci pencarian atau tampilkan kembali seluruh berita terbit.</p>
+                        </div>
+                        <a href="{{ route('news.index') }}"
+                           class="inline-flex items-center justify-center min-h-[44px] px-5 py-2 rounded-lg bg-surface border border-outline-strong text-primary text-sm font-semibold hover:bg-surface-variant transition-colors duration-150">
+                            <span>Tampilkan Semua Berita</span>
+                        </a>
                     </div>
-                    <h2 class="text-lg font-semibold text-on-surface">Belum ada berita yang diterbitkan</h2>
-                    <p class="text-sm text-on-surface-variant max-w-md">
-                        Silakan kembali lagi nanti untuk membaca informasi kegiatan penelitian dan pengabdian LPPM terbaru.
-                    </p>
-                </div>
+                @else
+                    <div class="bg-surface border border-outline rounded-xl p-8 sm:p-12 text-center flex flex-col items-center gap-3">
+                        <div class="w-12 h-12 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
+                            <x-icon name="newspaper" class="w-6 h-6" />
+                        </div>
+                        <h2 class="text-lg font-semibold text-on-surface">Belum ada berita yang diterbitkan</h2>
+                        <p class="text-sm text-on-surface-variant max-w-md">
+                            Silakan kembali lagi nanti untuk membaca informasi kegiatan penelitian dan pengabdian LPPM terbaru.
+                        </p>
+                    </div>
+                @endif
             @endif
         </section>
     </div>

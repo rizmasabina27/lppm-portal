@@ -135,12 +135,15 @@ class PublicController extends Controller
         ]);
     }
 
-    public function news(): View
+    public function news(Request $request): View
     {
+        $search = trim((string) $request->query('q', ''));
+
         $paginatedNews = Post::query()
             ->with('user:id,name')
             ->published()
             ->ofType(Post::TYPE_NEWS)
+            ->when($search !== '', fn ($query) => $query->search($search))
             ->orderByDesc('published_at')
             ->paginate(6)
             ->withQueryString()
@@ -148,6 +151,7 @@ class PublicController extends Controller
 
         return view('public.posts.news-index', [
             'posts' => $paginatedNews,
+            'search' => $search,
         ]);
     }
 
