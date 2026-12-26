@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Facility;
+use App\Support\MediaStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -36,7 +37,7 @@ class FacilityController extends Controller
 
         $imagePath = null;
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('facilities', 'public');
+            $imagePath = MediaStorage::store($request->file('image'), 'facilities');
         }
 
         Facility::query()->create([
@@ -70,7 +71,7 @@ class FacilityController extends Controller
 
         if ($request->hasFile('image')) {
             $facility->deleteStoredImage();
-            $imagePath = $request->file('image')->store('facilities', 'public');
+            $imagePath = MediaStorage::store($request->file('image'), 'facilities');
         }
 
         $facility->update([

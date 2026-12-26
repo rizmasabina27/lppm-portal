@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Post;
 use App\Support\DummyPortalData;
+use App\Support\MediaStorage;
 use App\Support\SlugGenerator;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -61,7 +62,7 @@ class PostController extends Controller
 
         $imagePath = null;
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->store('posts', 'public');
+            $imagePath = MediaStorage::store($request->file('image'), 'posts');
         }
 
         $publishedAt = ! empty($validated['published_at'])
@@ -107,7 +108,7 @@ class PostController extends Controller
 
         if ($request->hasFile('image')) {
             $post->deleteStoredImage();
-            $imagePath = $request->file('image')->store('posts', 'public');
+            $imagePath = MediaStorage::store($request->file('image'), 'posts');
         }
 
         $publishedAt = ! empty($validated['published_at'])
