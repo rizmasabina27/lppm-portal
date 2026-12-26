@@ -19,13 +19,13 @@ Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) membutuhkan satu port
 - **Berita dan pengumuman:** daftar berpaginasi dan halaman detail dengan URL `slug`. Hanya menampilkan konten yang sudah terbit (`published_at` terisi dan `<= waktu sekarang`).
 - **Program studi dan fasilitas:** hanya tampil pada beranda (tanpa halaman detail).
 - **Modul khusus, Info Hibah:**
-  - Daftar berpaginasi dengan pencarian judul, filter jenis (`penelitian` atau `pengabdian`), dan filter status (`dibuka` atau `ditutup`).
+  - Daftar berpaginasi dengan pencarian judul, filter jenis (`penelitian` atau `pengabdian`), dan filter status (`Belum Dibuka`, `Dibuka`, atau `Ditutup`).
   - Pencarian dan filter dapat digabung dan tetap terbawa saat berpindah halaman paginasi.
   - Urutan default berdasarkan `close_date` terdekat/terbaru.
   - Halaman detail melalui URL `slug` (mis. `/hibah/{slug}`).
   - `max_funding` ditampilkan dalam format Rupiah (`Rp ...`) jika diisi.
   - `document_url` hanya berupa tautan URL (`http`/`https`) yang ditampilkan jika diisi dan dibuka di tab baru (tanpa unggah PDF).
-  - Untuk hibah yang belum mulai (`hari ini < open_date`), status filter tetap **ditutup** dengan keterangan jadwal mulai pada tampilan agar tidak membingungkan pengunjung.
+  - Status hibah ditentukan otomatis dari `open_date` dan `close_date` (WITA): **Belum Dibuka** (`hari ini < open_date`), **Dibuka** (`open_date <= hari ini <= close_date`), dan **Ditutup** (`hari ini > close_date`).
 
 ## 4. Fitur admin
 - Login dan logout. Tidak ada pendaftaran publik (akun Admin/Editor awal dibuat melalui seeder).
@@ -59,8 +59,9 @@ Seluruh tabel memiliki `id` dan `timestamps` (`created_at`, `updated_at`).
 
 **Aturan status dan tanggal hibah:**
 - Zona waktu acuan: `Asia/Makassar` (WITA).
-- Status **dibuka** jika `open_date <= hari ini <= close_date` (inklusif).
-- Selain itu **ditutup** (termasuk yang belum mulai, yaitu `hari ini < open_date`, dengan keterangan jadwal mulai pada UI).
+- Status **Belum Dibuka** jika `hari ini < open_date`.
+- Status **Dibuka** jika `open_date <= hari ini <= close_date` (inklusif).
+- Status **Ditutup** jika `hari ini > close_date`.
 - Validasi server: `close_date` tidak boleh lebih awal dari `open_date` (`after_or_equal:open_date`), berlaku saat tambah maupun ubah data (hibah 1 hari diperbolehkan).
 
 ## 7. Kebutuhan teknis
@@ -82,7 +83,7 @@ Seluruh tabel memiliki `id` dan `timestamps` (`created_at`, `updated_at`).
 - [ ] Minimal 8 feature test lulus:
   1. Pengunjung dapat membuka beranda.
   2. Pengunjung dapat melihat detail hibah lewat slug.
-  3. Pengunjung dapat mencari dan memfilter hibah (judul, `category`, `status` termasuk hibah belum mulai).
+  3. Pengunjung dapat mencari dan memfilter hibah (judul, `category`, dan status: `Belum Dibuka`, `Dibuka`, atau `Ditutup`).
   4. Tamu diarahkan ke login saat membuka halaman admin.
   5. Editor ditolak (403) pada manajemen pengguna, program studi, fasilitas, dan Profil / Pengaturan.
   6. Editor dapat mengubah/menghapus hibah, berita, atau pengumuman milik pengguna lain.
