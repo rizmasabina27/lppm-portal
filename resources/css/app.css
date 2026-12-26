@@ -2,8 +2,56 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    /* Colors from design/ tokens */
+    --color-primary: #0F2B46;
+    --color-on-primary: #FFFFFF;
+    --color-secondary: #1D5B8E;
+    --color-on-secondary: #FFFFFF;
+    --color-accent: #C89B3C;
+    --color-on-accent: #0F172A;
+
+    --color-background: #F8FAFC;
+    --color-on-background: #0F172A;
+    --color-surface: #FFFFFF;
+    --color-on-surface: #0F172A;
+    --color-surface-variant: #F1F5F9;
+    --color-on-surface-variant: #475569;
+    --color-outline: #E2E8F0;
+    --color-outline-strong: #CBD5E1;
+
+    /* Grant status colors */
+    --color-status-open: #DCFCE7;
+    --color-on-status-open: #15803D;
+    --color-status-closed: #F1F5F9;
+    --color-on-status-closed: #475569;
+    --color-status-upcoming: #FEF3C7;
+    --color-on-status-upcoming: #B45309;
+
+    /* Category tag colors */
+    --color-tag-research: #E0F2FE;
+    --color-on-tag-research: #1D5B8E;
+    --color-tag-community: #CCFBF1;
+    --color-on-tag-community: #0F766E;
+
+    /* Error colors */
+    --color-error: #B91C1C;
+    --color-on-error: #FFFFFF;
+    --color-error-container: #FEE2E2;
+    --color-on-error-container: #B91C1C;
+
+    /* Typography */
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Radii */
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+[x-cloak] {
+    display: none !important;
 }
