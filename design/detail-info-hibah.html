@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Info Hibah — Portal LPPM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7af15d4a0060be30===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2B46',
+        'on-primary': '#FFFFFF',
+        'secondary': '#1D5B8E',
+        'on-secondary': '#FFFFFF',
+        'accent': '#C89B3C',
+        'on-accent': '#0F172A',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'status-open': '#DCFCE7',
+        'on-status-open': '#15803D',
+        'status-closed': '#F1F5F9',
+        'on-status-closed': '#475569',
+        'status-upcoming': '#FEF3C7',
+        'on-status-upcoming': '#B45309',
+        'tag-research': '#E0F2FE',
+        'on-tag-research': '#1D5B8E',
+        'tag-community': '#CCFBF1',
+        'on-tag-community': '#0F766E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar Lengket (Sticky) — Identik dengan Beranda & Daftar Info Hibah -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+      <div class="max-w-[1200px] mx-auto px-lg h-[72px] flex items-center justify-between gap-lg">
+        <a href="#beranda" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded">
+          <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center border border-accent">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-accent" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-primary leading-tight">LPPM</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Universitas Nusantara</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-xl">
+          <a href="#beranda" class="font-label text-label-lg text-on-surface-variant hover:text-secondary transition-colors duration-state-change py-xs">
+            <span data-design-text-token="label-lg">Beranda</span>
+          </a>
+          <a href="#info-hibah" aria-current="page" class="font-label text-label-lg text-secondary border-b-2 border-accent py-xs">
+            <span data-design-text-token="label-lg">Info Hibah</span>
+          </a>
+          <a href="#berita" class="font-label text-label-lg text-on-surface-variant hover:text-secondary transition-colors duration-state-change py-xs">
+            <span data-design-text-token="label-lg">Berita</span>
+          </a>
+          <a href="#pengumuman" class="font-label text-label-lg text-on-surface-variant hover:text-secondary transition-colors duration-state-change py-xs">
+            <span data-design-text-token="label-lg">Pengumuman</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center">
+          <!-- COMPONENT: button-secondary -->
+          <a href="#masuk-admin" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded bg-surface border border-outline-strong text-primary font-label text-label-lg hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change">
+            <i data-lucide="log-in" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Masuk Admin</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-lg py-xl flex flex-col gap-xl">
+
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-sm text-body-sm text-on-surface-variant">
+        <a href="#beranda" class="hover:text-secondary transition-colors duration-state-change">Beranda</a>
+        <span aria-hidden="true">/</span>
+        <a href="#info-hibah" class="hover:text-secondary transition-colors duration-state-change">Info Hibah</a>
+        <span aria-hidden="true">/</span>
+        <span class="font-semibold text-on-surface" aria-current="page">Hibah Penelitian Terapan Unggulan Perguruan Tinggi</span>
+      </nav>
+
+      <!-- Layout 2 Kolom (70% Konten Utama / 30% Panel Ringkasan Sticky) -->
+      <div class="grid grid-cols-12 gap-xl items-start">
+
+        <!-- Kolom Kiri: Konten Utama -->
+        <article class="col-span-8 flex flex-col gap-xl">
+          <!-- Header Artikel -->
+          <header class="bg-surface border border-outline rounded-md p-xl shadow-sm flex flex-col gap-md">
+            <div class="flex flex-wrap items-center gap-sm">
+              <span data-component-id="badge-status-open" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-status-open text-on-status-open font-label text-label-sm">
+                <span data-design-text-token="label-sm">Dibuka</span>
+              </span>
+              <span data-component-id="badge-tag-research" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-tag-research text-on-tag-research font-label text-label-sm">
+                <span data-design-text-token="label-sm">Penelitian</span>
+              </span>
+            </div>
+
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">
+              Hibah Penelitian Terapan Unggulan Perguruan Tinggi
+            </h1>
+
+            <div class="flex items-center gap-sm text-on-surface-variant">
+              <i data-lucide="building-2" class="w-4 h-4 text-secondary" aria-hidden="true"></i>
+              <span data-design-text-token="body-md" class="font-body text-body-md">Pemberi Dana: <strong class="font-semibold text-on-surface">Kemendiktisaintek RI</strong></span>
+            </div>
+          </header>
+
+          <!-- Deskripsi -->
+          <section class="bg-surface border border-outline rounded-md p-xl shadow-sm flex flex-col gap-md">
+            <div class="flex flex-col gap-xs">
+              <div class="h-1 w-12 bg-accent rounded-full"></div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Deskripsi</h2>
+            </div>
+            <div class="flex flex-col gap-md text-body-lg text-on-surface-variant max-w-prose">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-pretty">
+                Program Hibah Penelitian Terapan Unggulan Perguruan Tinggi ditujukan untuk mendorong hilirisasi hasil riset dosen agar menghasilkan produk, purwarupa, model kebijakan, atau teknologi tepat guna yang siap dimanfaatkan oleh mitra industri maupun pemerintah daerah.
+              </p>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-pretty">
+                Penelitian yang diusulkan harus memiliki Tingkat Kesiapterapan Teknologi (TKT) minimal level 4 dan ditargetkan mencapai level 6 pada akhir masa pendanaan. Setiap tim pengusul wajib menyertakan surat pernyataan kesediaan mitra pengguna.
+              </p>
+            </div>
+          </section>
+
+          <!-- Persyaratan -->
+          <section class="bg-surface border border-outline rounded-md p-xl shadow-sm flex flex-col gap-md">
+            <div class="flex flex-col gap-xs">
+              <div class="h-1 w-12 bg-accent rounded-full"></div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Persyaratan</h2>
+            </div>
+            <div class="flex flex-col gap-sm text-body-md text-on-surface-variant max-w-prose">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                1. Ketua pengusul adalah dosen tetap perguruan tinggi dengan NIDN/NUPTK aktif dan berpendidikan minimal Magister (S2) atau Doktor (S3).
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                2. Memiliki rekam jejak publikasi ilmiah paling sedikit dua artikel pada jurnal nasional terakreditasi SINTA 1–2 atau jurnal internasional bereputasi dalam lima tahun terakhir.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                3. Melampirkan dokumen proposal sesuai templat resmi serta surat kesediaan mitra industri atau instansi pengguna.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-pretty">
+                4. Luaran wajib berupa purwarupa teruji atau kekayaan intelektual terdaftar (paten/hak cipta) serta satu artikel ilmiah terpublikasi.
+              </p>
+            </div>
+          </section>
+
+          <div>
+            <a href="#daftar-hibah" class="inline-flex items-center gap-sm min-h-[44px] font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
+              <i data-lucide="arrow-left" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Kembali ke Daftar Hibah</span>
+            </a>
+          </div>
+        </article>
+
+        <!-- Kolom Kanan: Panel Ringkasan Hibah (Sticky) -->
+        <aside class="col-span-4 sticky top-[96px] bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col gap-lg">
+          <div class="flex flex-col gap-xs border-b border-outline pb-md">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Ringkasan Hibah</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Acuan waktu: Asia/Makassar (WITA)</p>
+          </div>
+
+          <dl class="flex flex-col gap-md">
+            <div class="flex items-center justify-between gap-sm">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Status Saat Ini</dt>
+              <dd>
+                <span data-component-id="badge-status-open" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-status-open text-on-status-open font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Dibuka</span>
+                </span>
+              </dd>
+            </div>
+
+            <div class="flex flex-col gap-xs border-t border-outline pt-md">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Pemberi Dana</dt>
+              <dd data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Kemendiktisaintek RI</dd>
+            </div>
+
+            <div class="flex flex-col gap-xs border-t border-outline pt-md">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dana Maksimal</dt>
+              <dd data-design-text-token="title-lg" class="font-title text-title-lg text-primary tabular-nums">Rp 120.000.000</dd>
+            </div>
+
+            <div class="flex flex-col gap-xs border-t border-outline pt-md">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tanggal Buka</dt>
+              <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">1 Desember 2026 (08:00 WITA)</dd>
+            </div>
+
+            <div class="flex flex-col gap-xs border-t border-outline pt-md">
+              <dt data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tanggal Tutup</dt>
+              <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface tabular-nums">31 Januari 2027 (23:59 WITA)</dd>
+            </div>
+          </dl>
+
+          <div class="pt-sm border-t border-outline">
+            <!-- COMPONENT: button-with-icon -->
+            <a href="https://panduan.lppm.ac.id/hibah-terapan-2026" target="_blank" rel="noopener noreferrer" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Buka Dokumen Panduan</span>
+              <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+    <!-- Footer — Identik dengan Beranda & Daftar Info Hibah -->
+    <footer class="bg-primary text-on-primary border-t border-accent">
+      <div class="max-w-[1200px] mx-auto px-lg py-2xl grid grid-cols-12 gap-xl">
+        <div class="col-span-6 flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded bg-secondary text-on-primary flex items-center justify-center border border-accent">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-accent" aria-hidden="true"></i>
+            </div>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">LPPM Universitas Nusantara</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary/80 max-w-prose">
+            Lembaga Penelitian dan Pengabdian kepada Masyarakat. Gedung Riset Terpadu Lantai 2, Jl. Pendidikan Raya No. 14, Makassar.
+          </p>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-sm">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-accent">Tautan Cepat</h3>
+          <ul class="flex flex-col gap-xs">
+            <li><a href="#beranda" class="font-body text-body-md text-on-primary/85 hover:text-on-primary transition-colors duration-state-change">Beranda</a></li>
+            <li><a href="#info-hibah" class="font-body text-body-md text-on-primary/85 hover:text-on-primary transition-colors duration-state-change">Info Hibah</a></li>
+            <li><a href="#berita" class="font-body text-body-md text-on-primary/85 hover:text-on-primary transition-colors duration-state-change">Berita</a></li>
+            <li><a href="#pengumuman" class="font-body text-body-md text-on-primary/85 hover:text-on-primary transition-colors duration-state-change">Pengumuman</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-sm">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-accent">Kontak Resmi</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary/85">lppm@universitasnusantara.ac.id</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/80">Layanan: Senin–Jumat, 08:00–16:00 WITA</p>
+        </div>
+      </div>
+
+      <div class="border-t border-on-primary/15">
+        <div class="max-w-[1200px] mx-auto px-lg py-md flex items-center justify-between">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/75">© 2026 LPPM Universitas Nusantara. Hak cipta dilindungi.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/75">Acuan Waktu: Asia/Makassar (WITA)</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

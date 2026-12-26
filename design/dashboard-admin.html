@@ -1,0 +1,292 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard Admin — Portal LPPM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7af15d4a0060be30===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2B46',
+        'on-primary': '#FFFFFF',
+        'secondary': '#1D5B8E',
+        'on-secondary': '#FFFFFF',
+        'accent': '#C89B3C',
+        'on-accent': '#0F172A',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'status-open': '#DCFCE7',
+        'on-status-open': '#15803D',
+        'status-closed': '#F1F5F9',
+        'on-status-closed': '#475569',
+        'status-upcoming': '#FEF3C7',
+        'on-status-upcoming': '#B45309',
+        'tag-research': '#E0F2FE',
+        'on-tag-research': '#1D5B8E',
+        'tag-community': '#CCFBF1',
+        'on-tag-community': '#0F766E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex">
+
+    <!-- Sidebar Kiri Tetap (250px) -->
+    <aside class="w-[250px] shrink-0 bg-primary text-on-primary min-h-screen flex flex-col justify-between border-r border-accent">
+      <div class="flex flex-col">
+        <!-- Brand -->
+        <div class="h-[72px] px-lg flex items-center gap-sm border-b border-on-primary/15">
+          <div class="w-9 h-9 rounded bg-secondary text-on-primary flex items-center justify-center border border-accent shrink-0">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-accent" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-on-primary leading-tight">LPPM</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary/75">Panel Admin</span>
+          </div>
+        </div>
+
+        <!-- Navigasi Utama -->
+        <nav aria-label="Navigasi panel admin" class="p-md flex flex-col gap-xs">
+          <a href="#dashboard" aria-current="page" class="min-h-[44px] px-md rounded bg-secondary text-on-secondary flex items-center gap-sm font-label text-label-lg border-l-2 border-accent">
+            <i data-lucide="layout-dashboard" class="w-4 h-4 text-accent" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#berita" class="min-h-[44px] px-md rounded text-on-primary/85 hover:bg-secondary/60 hover:text-on-primary flex items-center gap-sm font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="newspaper" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Berita</span>
+          </a>
+          <a href="#pengumuman" class="min-h-[44px] px-md rounded text-on-primary/85 hover:bg-secondary/60 hover:text-on-primary flex items-center gap-sm font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="megaphone" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Pengumuman</span>
+          </a>
+          <a href="#info-hibah" class="min-h-[44px] px-md rounded text-on-primary/85 hover:bg-secondary/60 hover:text-on-primary flex items-center gap-sm font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="award" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Info Hibah</span>
+          </a>
+
+          <!-- Pemisah Khusus Admin -->
+          <div class="pt-md pb-xs px-md border-t border-on-primary/15 mt-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-accent uppercase tracking-wider">Khusus Admin</span>
+          </div>
+
+          <a href="#program-studi" class="min-h-[44px] px-md rounded text-on-primary/85 hover:bg-secondary/60 hover:text-on-primary flex items-center gap-sm font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="book-open" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Program Studi</span>
+          </a>
+          <a href="#fasilitas" class="min-h-[44px] px-md rounded text-on-primary/85 hover:bg-secondary/60 hover:text-on-primary flex items-center gap-sm font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="building" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Fasilitas</span>
+          </a>
+          <a href="#pengaturan" class="min-h-[44px] px-md rounded text-on-primary/85 hover:bg-secondary/60 hover:text-on-primary flex items-center gap-sm font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="settings" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Profil / Pengaturan</span>
+          </a>
+          <a href="#pengguna" class="min-h-[44px] px-md rounded text-on-primary/85 hover:bg-secondary/60 hover:text-on-primary flex items-center gap-sm font-label text-label-lg transition-colors duration-state-change">
+            <i data-lucide="users" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Pengguna</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-md border-t border-on-primary/15">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/75">Zona Waktu: Asia/Makassar (WITA)</p>
+      </div>
+    </aside>
+
+    <!-- Area Konten Utama -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Topbar Putih -->
+      <header class="h-[72px] bg-surface border-b border-outline px-xl flex items-center justify-between gap-lg">
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Dashboard</h1>
+
+        <div class="flex items-center gap-md">
+          <div class="flex items-center gap-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Dr. Ratna Sari, M.Si.</span>
+            <span data-component-id="badge-role-admin" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-primary/10 text-primary border border-primary/20 font-label text-label-sm">
+              <span data-design-text-token="label-sm">Admin</span>
+            </span>
+          </div>
+
+          <a href="#beranda" class="inline-flex items-center gap-xs min-h-[44px] px-md rounded text-secondary font-label text-label-lg hover:bg-surface-variant transition-colors duration-state-change">
+            <i data-lucide="external-link" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Lihat Situs</span>
+          </a>
+
+          <a href="#keluar" class="inline-flex items-center gap-xs min-h-[44px] px-md rounded border border-outline-strong text-on-surface font-label text-label-lg hover:bg-surface-variant transition-colors duration-state-change">
+            <i data-lucide="log-out" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Keluar</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Isi Dashboard -->
+      <main class="flex-1 p-xl flex flex-col gap-xl max-w-[1200px] w-full">
+
+        <!-- 3 Kartu Ringkasan Statistik -->
+        <section aria-label="Ringkasan statistik konten" class="grid grid-cols-3 gap-lg items-stretch">
+          <!-- Total Berita -->
+          <article class="bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+            <div class="flex items-start justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Berita</span>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">24</p>
+              </div>
+              <div class="w-11 h-11 rounded bg-tag-research text-on-tag-research flex items-center justify-center shrink-0">
+                <i data-lucide="newspaper" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="pt-md border-t border-outline">
+              <a href="#kelola-berita" class="inline-flex items-center gap-xs font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Kelola Berita</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Total Pengumuman -->
+          <article class="bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+            <div class="flex items-start justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Pengumuman</span>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">16</p>
+              </div>
+              <div class="w-11 h-11 rounded bg-tag-community text-on-tag-community flex items-center justify-center shrink-0">
+                <i data-lucide="megaphone" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="pt-md border-t border-outline">
+              <a href="#kelola-pengumuman" class="inline-flex items-center gap-xs font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Kelola Pengumuman</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Total Hibah -->
+          <article class="bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+            <div class="flex items-start justify-between gap-md">
+              <div class="flex flex-col gap-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Info Hibah</span>
+                <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">12</p>
+              </div>
+              <div class="w-11 h-11 rounded bg-status-upcoming text-on-status-upcoming flex items-center justify-center shrink-0">
+                <i data-lucide="award" class="w-5 h-5" aria-hidden="true"></i>
+              </div>
+            </div>
+            <div class="pt-md border-t border-outline">
+              <a href="#kelola-hibah" class="inline-flex items-center gap-xs font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Kelola Info Hibah</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </div>
+          </article>
+        </section>
+
+        <!-- Pintasan Aksi Cepat -->
+        <section class="bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-md">
+            <div class="flex flex-col gap-xs">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Pintasan Aksi Cepat</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Tambahkan konten baru langsung ke Portal LPPM.</p>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Acuan waktu: Asia/Makassar (WITA)</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-md pt-xs">
+            <a href="#tambah-berita" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary transition-colors duration-state-change">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Tambah Berita</span>
+            </a>
+
+            <a href="#tambah-pengumuman" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded bg-surface border border-outline-strong text-primary font-label text-label-lg hover:bg-surface-variant transition-colors duration-state-change">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Tambah Pengumuman</span>
+            </a>
+
+            <a href="#tambah-hibah" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded bg-surface border border-outline-strong text-primary font-label text-label-lg hover:bg-surface-variant transition-colors duration-state-change">
+              <i data-lucide="plus" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Tambah Hibah</span>
+            </a>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

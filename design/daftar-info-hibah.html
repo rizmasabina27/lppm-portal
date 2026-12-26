@@ -1,0 +1,556 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Info Hibah — Portal LPPM</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="7af15d4a0060be30===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2B46',
+        'on-primary': '#FFFFFF',
+        'secondary': '#1D5B8E',
+        'on-secondary': '#FFFFFF',
+        'accent': '#C89B3C',
+        'on-accent': '#0F172A',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#475569',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'status-open': '#DCFCE7',
+        'on-status-open': '#15803D',
+        'status-closed': '#F1F5F9',
+        'on-status-closed': '#475569',
+        'status-upcoming': '#FEF3C7',
+        'on-status-upcoming': '#B45309',
+        'tag-research': '#E0F2FE',
+        'on-tag-research': '#1D5B8E',
+        'tag-community': '#CCFBF1',
+        'on-tag-community': '#0F766E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#B91C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.01em', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.01em', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.02em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.03em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      const searchInput = document.getElementById('filter-search');
+      const typeSelect = document.getElementById('filter-type');
+      const statusSelect = document.getElementById('filter-status');
+      const applyBtn = document.getElementById('filter-apply');
+      const resetBtn = document.getElementById('filter-reset');
+      const emptyResetBtn = document.getElementById('empty-reset');
+      const cards = Array.from(document.querySelectorAll('[data-grant-card]'));
+      const grid = document.getElementById('grants-grid');
+      const emptyState = document.getElementById('grants-empty');
+      const countEl = document.getElementById('grants-count');
+      const paginationEl = document.getElementById('grants-pagination');
+
+      const applyFilters = () => {
+        const q = (searchInput?.value || '').trim().toLowerCase();
+        const type = typeSelect?.value || 'all';
+        const status = statusSelect?.value || 'all';
+
+        let visible = 0;
+        cards.forEach((card) => {
+          const title = (card.dataset.title || '').toLowerCase();
+          const cardType = card.dataset.type || '';
+          const cardStatus = card.dataset.status || '';
+          const match = (!q || title.includes(q))
+            && (type === 'all' || cardType === type)
+            && (status === 'all' || cardStatus === status);
+          card.hidden = !match;
+          if (match) visible += 1;
+        });
+
+        if (countEl) {
+          countEl.textContent = `Menampilkan ${visible} program hibah`;
+        }
+        if (grid && emptyState && paginationEl) {
+          grid.hidden = visible === 0;
+          emptyState.hidden = visible > 0;
+          paginationEl.hidden = visible === 0;
+        }
+      };
+
+      const resetFilters = () => {
+        if (searchInput) searchInput.value = '';
+        if (typeSelect) typeSelect.value = 'all';
+        if (statusSelect) statusSelect.value = 'all';
+        applyFilters();
+      };
+
+      applyBtn?.addEventListener('click', applyFilters);
+      resetBtn?.addEventListener('click', resetFilters);
+      emptyResetBtn?.addEventListener('click', resetFilters);
+      searchInput?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          applyFilters();
+        }
+      });
+    });
+  </script>
+  <style>[hidden] { display: none !important; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar Lengket (Sticky) — Identik dengan Beranda -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline">
+      <div class="max-w-[1200px] mx-auto px-lg h-[72px] flex items-center justify-between gap-lg">
+        <a href="#beranda" class="flex items-center gap-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary rounded">
+          <div class="w-10 h-10 rounded bg-primary text-on-primary flex items-center justify-center border border-accent">
+            <i data-lucide="graduation-cap" class="w-5 h-5 text-accent" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-title text-title-md text-primary leading-tight">LPPM</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Universitas Nusantara</span>
+          </div>
+        </a>
+
+        <nav aria-label="Navigasi utama" class="flex items-center gap-xl">
+          <a href="#beranda" class="font-label text-label-lg text-on-surface-variant hover:text-secondary transition-colors duration-state-change py-xs">
+            <span data-design-text-token="label-lg">Beranda</span>
+          </a>
+          <a href="#info-hibah" aria-current="page" class="font-label text-label-lg text-secondary border-b-2 border-accent py-xs">
+            <span data-design-text-token="label-lg">Info Hibah</span>
+          </a>
+          <a href="#berita" class="font-label text-label-lg text-on-surface-variant hover:text-secondary transition-colors duration-state-change py-xs">
+            <span data-design-text-token="label-lg">Berita</span>
+          </a>
+          <a href="#pengumuman" class="font-label text-label-lg text-on-surface-variant hover:text-secondary transition-colors duration-state-change py-xs">
+            <span data-design-text-token="label-lg">Pengumuman</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center">
+          <!-- COMPONENT: button-secondary -->
+          <a href="#masuk-admin" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm min-h-[44px] px-lg py-sm rounded bg-surface border border-outline-strong text-primary font-label text-label-lg hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change">
+            <i data-lucide="log-in" class="w-4 h-4" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg">Masuk Admin</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="info-hibah" class="flex-1 max-w-[1200px] w-full mx-auto px-lg py-xl flex flex-col gap-xl">
+
+      <!-- Breadcrumb & Header Halaman -->
+      <div class="flex flex-col gap-md">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-sm text-body-sm text-on-surface-variant">
+          <a href="#beranda" class="hover:text-secondary transition-colors duration-state-change">Beranda</a>
+          <span aria-hidden="true">/</span>
+          <span class="font-semibold text-on-surface" aria-current="page">Info Hibah</span>
+        </nav>
+
+        <div class="flex items-end justify-between gap-lg border-b border-outline pb-lg">
+          <div class="flex flex-col gap-xs">
+            <div class="h-1 w-12 bg-accent rounded-full mb-xs"></div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">
+              Info Hibah Penelitian &amp; Pengabdian
+            </h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose">
+              Telusuri peluang pendanaan hibah internal maupun eksternal yang dikelola LPPM. Seluruh jadwal pendaftaran menggunakan acuan waktu Asia/Makassar (WITA) per 26 Desember 2026.
+            </p>
+          </div>
+          <p id="grants-count" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant shrink-0 tabular-nums">
+            Menampilkan 6 program hibah
+          </p>
+        </div>
+      </div>
+
+      <!-- Bar Pencarian & Filter -->
+      <section aria-label="Pencarian dan filter hibah" class="bg-surface border border-outline rounded-md p-lg shadow-sm">
+        <div class="grid grid-cols-12 gap-md items-end">
+          <!-- Input Pencarian Judul -->
+          <div class="col-span-5">
+            <!-- COMPONENT: input-field-search -->
+            <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="flex flex-col gap-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Cari Judul Hibah</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="absolute left-md text-on-surface-variant pointer-events-none">
+                  <i data-lucide="search" class="w-4 h-4"></i>
+                </span>
+                <input id="filter-search" type="search" placeholder="Ketik kata kunci judul hibah..." class="w-full min-h-[44px] pl-xl pr-md py-sm rounded bg-surface border border-outline-strong text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none transition-colors duration-state-change">
+              </div>
+            </label>
+          </div>
+
+          <!-- Filter Jenis -->
+          <div class="col-span-2">
+            <label class="flex flex-col gap-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Jenis</span>
+              <select id="filter-type" class="w-full min-h-[44px] px-md py-sm rounded bg-surface border border-outline-strong text-body-md text-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none transition-colors duration-state-change">
+                <option value="all">Semua Jenis</option>
+                <option value="Penelitian">Penelitian</option>
+                <option value="Pengabdian">Pengabdian</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Filter Status -->
+          <div class="col-span-2">
+            <label class="flex flex-col gap-xs w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Status</span>
+              <select id="filter-status" class="w-full min-h-[44px] px-md py-sm rounded bg-surface border border-outline-strong text-body-md text-on-surface focus:border-secondary focus:ring-2 focus:ring-secondary/20 focus:outline-none transition-colors duration-state-change">
+                <option value="all">Semua Status</option>
+                <option value="Belum Dibuka">Belum Dibuka</option>
+                <option value="Dibuka">Dibuka</option>
+                <option value="Ditutup">Ditutup</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Tombol Terapkan & Reset -->
+          <div class="col-span-3 flex items-center gap-sm justify-end">
+            <!-- COMPONENT: button-primary -->
+            <button id="filter-apply" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Terapkan</span>
+            </button>
+
+            <!-- COMPONENT: button-tertiary -->
+            <button id="filter-reset" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" type="button" class="inline-flex items-center justify-center min-h-[44px] px-md py-sm rounded text-secondary font-label text-label-lg hover:bg-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Reset</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Daftar Kartu Hibah (Grid 3 Kolom) -->
+      <section aria-label="Daftar program hibah">
+        <div id="grants-grid" class="grid grid-cols-3 gap-lg items-stretch">
+
+          <!-- Card 1: Dibuka / Penelitian -->
+          <!-- COMPONENT: card-action -->
+          <article data-grant-card data-title="Hibah Penelitian Terapan Unggulan Perguruan Tinggi" data-type="Penelitian" data-status="Dibuka" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span data-component-id="badge-status-open" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-status-open text-on-status-open font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Dibuka</span>
+                </span>
+                <span data-component-id="badge-tag-research" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-tag-research text-on-tag-research font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Penelitian</span>
+                </span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Hibah Penelitian Terapan Unggulan Perguruan Tinggi</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Kemendiktisaintek RI</p>
+            </header>
+            <div class="flex flex-col gap-xs border-t border-outline pt-md">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Maks. Rp 120.000.000</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">1 Des 2026 – 31 Jan 2027 (WITA)</p>
+            </div>
+            <footer>
+              <a href="#detail-hibah-1" class="inline-flex items-center gap-xs font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Lihat Detail</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 2: Dibuka / Pengabdian -->
+          <!-- COMPONENT: card-action -->
+          <article data-grant-card data-title="Hibah Pengabdian Pemberdayaan UMKM Daerah" data-type="Pengabdian" data-status="Dibuka" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span data-component-id="badge-status-open" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-status-open text-on-status-open font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Dibuka</span>
+                </span>
+                <span data-component-id="badge-tag-community" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-tag-community text-on-tag-community font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Pengabdian</span>
+                </span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Hibah Pengabdian Pemberdayaan UMKM Daerah</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dana Internal LPPM</p>
+            </header>
+            <div class="flex flex-col gap-xs border-t border-outline pt-md">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Maks. Rp 45.000.000</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">10 Des 2026 – 31 Jan 2027 (WITA)</p>
+            </div>
+            <footer>
+              <a href="#detail-hibah-2" class="inline-flex items-center gap-xs font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Lihat Detail</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 3: Dibuka / Penelitian -->
+          <!-- COMPONENT: card-action -->
+          <article data-grant-card data-title="Hibah Riset Dosen Pemula Nasional" data-type="Penelitian" data-status="Dibuka" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span data-component-id="badge-status-open" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-status-open text-on-status-open font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Dibuka</span>
+                </span>
+                <span data-component-id="badge-tag-research" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-tag-research text-on-tag-research font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Penelitian</span>
+                </span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Hibah Riset Dosen Pemula Nasional</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Kemendiktisaintek RI</p>
+            </header>
+            <div class="flex flex-col gap-xs border-t border-outline pt-md">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Maks. Rp 30.000.000</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">15 Des 2026 – 10 Feb 2027 (WITA)</p>
+            </div>
+            <footer>
+              <a href="#detail-hibah-3" class="inline-flex items-center gap-xs font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Lihat Detail</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 4: Belum Dibuka / Pengabdian -->
+          <!-- COMPONENT: card-action -->
+          <article data-grant-card data-title="Program Kemitraan Masyarakat Desa Binaan" data-type="Pengabdian" data-status="Belum Dibuka" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span data-component-id="badge-status-upcoming" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-status-upcoming text-on-status-upcoming font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Belum Dibuka</span>
+                </span>
+                <span data-component-id="badge-tag-community" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-tag-community text-on-tag-community font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Pengabdian</span>
+                </span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Program Kemitraan Masyarakat Desa Binaan</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Dana Internal LPPM</p>
+            </header>
+            <div class="flex flex-col gap-xs border-t border-outline pt-md">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Maks. Rp 35.000.000</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">1 Feb 2027 – 15 Mar 2027 (WITA)</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-status-upcoming">Mulai 1 Feb 2027</p>
+            </div>
+            <footer>
+              <a href="#detail-hibah-4" class="inline-flex items-center gap-xs font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Lihat Detail</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 5: Belum Dibuka / Penelitian -->
+          <!-- COMPONENT: card-action -->
+          <article data-grant-card data-title="Hibah Inovasi Teknologi Tepat Guna" data-type="Penelitian" data-status="Belum Dibuka" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span data-component-id="badge-status-upcoming" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-status-upcoming text-on-status-upcoming font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Belum Dibuka</span>
+                </span>
+                <span data-component-id="badge-tag-research" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-tag-research text-on-tag-research font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Penelitian</span>
+                </span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Hibah Inovasi Teknologi Tepat Guna</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Yayasan Riset Nusantara</p>
+            </header>
+            <div class="flex flex-col gap-xs border-t border-outline pt-md">
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Plafon dana disesuaikan proposal</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">10 Feb 2027 – 30 Mar 2027 (WITA)</p>
+              <p data-design-text-token="label-md" class="font-label text-label-md text-on-status-upcoming">Mulai 10 Feb 2027</p>
+            </div>
+            <footer>
+              <a href="#detail-hibah-5" class="inline-flex items-center gap-xs font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Lihat Detail</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </footer>
+          </article>
+
+          <!-- Card 6: Ditutup / Penelitian -->
+          <!-- COMPONENT: card-action -->
+          <article data-grant-card data-title="Hibah Kolaborasi Riset Internasional Nusantara" data-type="Penelitian" data-status="Ditutup" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface border border-outline rounded-md p-lg shadow-sm flex flex-col justify-between gap-md">
+            <header class="flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center gap-sm">
+                <span data-component-id="badge-status-closed" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-status-closed text-on-status-closed font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Ditutup</span>
+                </span>
+                <span data-component-id="badge-tag-research" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-sm py-xs rounded-full bg-tag-research text-on-tag-research font-label text-label-sm">
+                  <span data-design-text-token="label-sm">Penelitian</span>
+                </span>
+              </div>
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">Hibah Kolaborasi Riset Internasional Nusantara</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Konsorsium Riset Asia Tenggara</p>
+            </header>
+            <div class="flex flex-col gap-xs border-t border-outline pt-md">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">Maks. Rp 175.000.000</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">1 Sep 2026 – 30 Okt 2026 (WITA)</p>
+            </div>
+            <footer>
+              <a href="#detail-hibah-6" class="inline-flex items-center gap-xs font-label text-label-lg text-secondary hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Lihat Detail</span>
+                <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+              </a>
+            </footer>
+          </article>
+
+        </div>
+
+        <!-- State Kosong (tampil saat filter tidak menemukan hasil) -->
+        <div id="grants-empty" hidden class="bg-surface border border-outline rounded-md p-2xl text-center flex flex-col items-center gap-md">
+          <div class="w-12 h-12 rounded-full bg-surface-variant text-on-surface-variant flex items-center justify-center">
+            <i data-lucide="search-x" class="w-6 h-6" aria-hidden="true"></i>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Tidak ada hibah yang sesuai dengan filter</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Coba ubah kata kunci pencarian atau atur ulang pilihan jenis dan status hibah.</p>
+          </div>
+          <button id="empty-reset" type="button" class="inline-flex items-center justify-center min-h-[44px] px-lg py-sm rounded bg-surface border border-outline-strong text-primary font-label text-label-lg hover:bg-surface-variant transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Tampilkan Semua Hibah</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Paginasi Bernomor -->
+      <nav id="grants-pagination" aria-label="Navigasi halaman daftar hibah" class="flex items-center justify-between pt-md border-t border-outline">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+          Halaman 1 dari 3
+        </p>
+
+        <ul class="flex items-center gap-sm">
+          <li>
+            <button type="button" disabled aria-label="Halaman sebelumnya" class="inline-flex items-center gap-xs min-h-[44px] px-md rounded bg-surface-variant border border-outline text-on-surface-variant font-label text-label-lg opacity-60 cursor-not-allowed">
+              <i data-lucide="chevron-left" class="w-4 h-4" aria-hidden="true"></i>
+              <span data-design-text-token="label-lg">Sebelumnya</span>
+            </button>
+          </li>
+          <li>
+            <a href="#page-1" aria-current="page" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-md rounded bg-primary text-on-primary font-label text-label-lg tabular-nums">
+              <span data-design-text-token="label-lg">1</span>
+            </a>
+          </li>
+          <li>
+            <a href="#page-2" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-md rounded bg-surface border border-outline text-on-surface font-label text-label-lg hover:bg-surface-variant transition-colors duration-state-change tabular-nums">
+              <span data-design-text-token="label-lg">2</span>
+            </a>
+          </li>
+          <li>
+            <a href="#page-3" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] px-md rounded bg-surface border border-outline text-on-surface font-label text-label-lg hover:bg-surface-variant transition-colors duration-state-change tabular-nums">
+              <span data-design-text-token="label-lg">3</span>
+            </a>
+          </li>
+          <li>
+            <a href="#page-2" aria-label="Halaman berikutnya" class="inline-flex items-center gap-xs min-h-[44px] px-md rounded bg-surface border border-outline text-primary font-label text-label-lg hover:bg-surface-variant transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Berikutnya</span>
+              <i data-lucide="chevron-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+    </main>
+
+    <!-- Footer — Identik dengan Beranda -->
+    <footer class="bg-primary text-on-primary border-t border-accent">
+      <div class="max-w-[1200px] mx-auto px-lg py-2xl grid grid-cols-12 gap-xl">
+        <div class="col-span-6 flex flex-col gap-sm">
+          <div class="flex items-center gap-sm">
+            <div class="w-9 h-9 rounded bg-secondary text-on-primary flex items-center justify-center border border-accent">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-accent" aria-hidden="true"></i>
+            </div>
+            <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-primary">LPPM Universitas Nusantara</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary/80 max-w-prose">
+            Lembaga Penelitian dan Pengabdian kepada Masyarakat. Gedung Riset Terpadu Lantai 2, Jl. Pendidikan Raya No. 14, Makassar.
+          </p>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-sm">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-accent">Tautan Cepat</h3>
+          <ul class="flex flex-col gap-xs">
+            <li><a href="#beranda" class="font-body text-body-md text-on-primary/85 hover:text-on-primary transition-colors duration-state-change">Beranda</a></li>
+            <li><a href="#info-hibah" class="font-body text-body-md text-on-primary/85 hover:text-on-primary transition-colors duration-state-change">Info Hibah</a></li>
+            <li><a href="#berita" class="font-body text-body-md text-on-primary/85 hover:text-on-primary transition-colors duration-state-change">Berita</a></li>
+            <li><a href="#pengumuman" class="font-body text-body-md text-on-primary/85 hover:text-on-primary transition-colors duration-state-change">Pengumuman</a></li>
+          </ul>
+        </div>
+
+        <div class="col-span-3 flex flex-col gap-sm">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-accent">Kontak Resmi</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary/85">lppm@universitasnusantara.ac.id</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/80">Layanan: Senin–Jumat, 08:00–16:00 WITA</p>
+        </div>
+      </div>
+
+      <div class="border-t border-on-primary/15">
+        <div class="max-w-[1200px] mx-auto px-lg py-md flex items-center justify-between">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/75">© 2026 LPPM Universitas Nusantara. Hak cipta dilindungi.</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary/75">Acuan Waktu: Asia/Makassar (WITA)</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
